@@ -14,11 +14,11 @@ $(BUILDDIR)/%.v: $(SRCDIR)/%.v
 	@mkdir -p $(@D)
 	@cp $< $@
 	@echo "==> $@"
+$(BUILDDIR)/_RocqProject: $(SRCDIR)/_RocqProject
+	@mkdir -p $(@D)
+	@cp $< $@
+	@echo "==> $@"
 $(BUILDDIR)/Makefile: $(BUILDDIR)/_RocqProject
 	@mkdir -p $(@D)
 	@cd $(BUILDDIR) && rocq makefile -f _RocqProject -o Makefile
-	@echo "==> $@"
-$(BUILDDIR)/_RocqProject: $(SRCDIR)/_RocqProject
-	@mkdir -p $(@D)
-	@cp $< $(BUILDDIR)/
 	@echo "==> $@"

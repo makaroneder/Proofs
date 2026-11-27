@@ -1,4 +1,5 @@
 Require Import NaturalNumber.
+Require Import Composition.
 
 Inductive List (X : Type) : Type :=
     | empty : List X
@@ -43,13 +44,14 @@ Fixpoint Foldr (X : Type) (Y : Type) (f : X -> Y -> Y) (y : Y) (list : List X) :
         | append _ x other => f x (Foldr X Y f y other)
     end
 .
-(*
-Definition MapIsFoldrFunc (X : Type) (Y : Type) (f : X -> Y) (x : X) (list : List Y) : List Y :=
-    append Y (f x) list
+(* Theorem MapDistributesOverComposition : forall (A : Type) (B : Type) (C : Type) (f : A -> B) (g : B -> C) (list : List A),
+    Composition (List A) (List B) (List C) (Map A B f) (Map B C g) list = Map A C (Composition A B C f g) list
 .
-Theorem MapIsFoldr : forall (X : Type) (Y : Type) (f : X -> Y) (list : List X),
-    Map X Y f list = Foldr X (List Y) (MapIsFoldrFunc X Y f) (empty Y) list.
 Proof.
-TODO:
-Qed.
-*)
+    intro A.
+    intro B.
+    intro C.
+    intro f.
+    intro g.
+    intro list.
+Qed. *)
