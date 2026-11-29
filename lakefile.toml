@@ -1,0 +1,7 @@
+name = "Proofs"
+version = "0.1.0"
+defaultTargets = ["Proofs"]
+srcDir = "src"
+
+[[lean_lib]]
+name = "Proofs"
