@@ -1,2 +1,2 @@
-import Proofs.And
-import Proofs.Or
+import Proofs.Magma
+import Proofs.Group
