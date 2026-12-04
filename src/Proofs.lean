@@ -1,2 +1,1 @@
-import Proofs.Magma
-import Proofs.Group
+import Proofs.GroupHomomorphism
