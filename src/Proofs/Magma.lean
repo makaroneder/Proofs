@@ -1,5 +1,4 @@
-structure Magma where
-    T : Type _
+structure Magma (T : Type _) where
     op : T -> T -> T
-instance : CoeSort Magma (Type _) where
-    coe x := x.T
+instance (T : Type _) : CoeSort (Magma T) (Type _) where
+    coe _ := T

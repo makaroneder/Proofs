@@ -1,18 +1,14 @@
-import Proofs.Magma
+import Proofs.Monoid
 
-structure Group extends Magma where
-    id : T
+structure Group (T : Type _) extends Monoid T where
     inv : T -> T
-    assoc (a b c : T) : op a (op b c) = op (op a b) c
-    leftId (a : T) : op id a = a
-    rightId (a : T) : op a id = a
     leftInv (a : T) : op (inv a) a = id
     rightInv (a : T) : op a (inv a) = id
-instance : CoeSort Group (Type _) where
-    coe x := x.T
-instance : CoeOut Group Magma where
-  coe := Group.toMagma
-theorem GroupLeftCancellativity (G : Group) (a b c : G) (eq : G.op a b = G.op a c) : b = c := by
+instance (T : Type _) : CoeSort (Group T) (Type _) where
+    coe _ := T
+instance (T : Type _) : Coe (Group T) (Magma T) where
+    coe x := x.toMagma
+theorem GroupLeftCancellativity (T : Type _) (G : Group T) (a b c : G) (eq : G.op a b = G.op a c) : b = c := by
     have p1 := congrArg (fun x => G.op (G.inv a) x) eq
     have l1 := G.assoc (G.inv a) a b
     have l2 := congrArg (fun x => G.op x b) (G.leftInv a)
@@ -24,7 +20,7 @@ theorem GroupLeftCancellativity (G : Group) (a b c : G) (eq : G.op a b = G.op a 
     have r3 := Eq.trans r1 r2
     have r4 := Eq.trans r3 (G.leftId c)
     exact Eq.trans (Eq.symm p2) r4
-theorem GroupRightCancellativity (G : Group) (a b c : G) (eq : G.op a b = G.op c b) : a = c := by
+theorem GroupRightCancellativity (T : Type _) (G : Group T) (a b c : G) (eq : G.op a b = G.op c b) : a = c := by
     have p1 := congrArg (fun x => G.op x (G.inv b)) eq
     have l1 := Eq.symm (G.assoc a b (G.inv b))
     have l2 := congrArg (fun x => G.op a x) (G.rightInv b)
